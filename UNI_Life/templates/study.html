@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Study{% endblock %}
+{% block content %}
+<header class="page-head reveal">
+  <div><p class="kicker">focus room</p><h1>Study</h1><p>Run a Pomodoro, or log a session by hand. Both end up in the same history.</p></div>
+</header>
+
+<div class="study-top">
+  <section class="card pomo reveal" id="pomo" style="--i:1" aria-label="Pomodoro timer"></section>
+  <div class="stack">
+    <section class="card reveal" id="today-card" style="--i:2"></section>
+    <section class="card tint-sky reveal" id="week-card" style="--i:3"></section>
+  </div>
+</div>
+
+<div class="grid cols-2" style="margin-top:18px">
+  <section class="card reveal" id="chart-card" style="--i:4"></section>
+  <section class="card reveal" id="subjects-card" style="--i:5"></section>
+</div>
+
+<section class="card reveal" id="history-card" style="margin-top:18px;--i:6"></section>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form class="sheet" id="form" novalidate>
+    <h2 id="dlg-title">Log a study session</h2><p class="sub">For the sessions you did away from the timer.</p>
+    <div class="form-grid">
+      <div class="field wide"><label for="f-subject">Subject</label><input id="f-subject" name="subject" list="subjects-list" maxlength="60" required autocomplete="off"><datalist id="subjects-list"></datalist></div>
+      <div class="field"><label for="f-hours">Hours</label><input id="f-hours" name="hours" type="number" step="0.25" min="0" max="24" inputmode="decimal" required></div>
+      <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date" min="2000-01-01"></div>
+      <div class="field"><label for="f-start">Started at (optional)</label><input id="f-start" name="start_time" type="time"></div>
+      <label class="check" style="align-self:end;padding-bottom:10px"><input type="checkbox" name="assignment_done"><i><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i>Assignment finished</label>
+      <div class="field wide"><label for="f-notes">Notes (optional)</label><input id="f-notes" name="notes" maxlength="200"></div>
+    </div>
+    <p class="form-error" id="form-error" role="alert"></p>
+    <div class="actions"><button class="btn btn-main" type="submit">Save session</button><button class="btn btn-soft" type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+{% endblock %}
+
+{% block fab %}
+<div class="fab-wrap" id="fab-wrap"><button class="fab" type="button" data-primary aria-label="Add a study session"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Add session</span></button></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/pages/study.js') }}"></script>{% endblock %}

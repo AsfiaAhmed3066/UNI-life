@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="{{ prefs.theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f2e7">
+  <title>{% block title %}Today{% endblock %} · UNI Life</title>
+  <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ asset('css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/base.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/components.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/pages.css') }}">
+</head>
+<body>
+{% include "partials/sprite.html" %}
+
+<header class="topbar">
+  <a class="brand" href="/" aria-label="UNI Life, today"><svg class="art" viewBox="0 0 32 32" aria-hidden="true"><use href="#art-leaf"/></svg><span>uni<em>life</em></span></a>
+  <div class="top-right">
+    <button class="chip timer-pill" id="timer-pill" type="button" hidden></button>
+    <button class="chip" id="palette-btn" type="button" aria-label="Quick actions"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="label-long">Quick actions</span><kbd>⌘K</kbd></button>
+    <a class="chip flame" href="/study" title="Study streak" aria-label="{{ streak }} day study streak"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg><span class="num" id="streak-count">{{ streak }}</span></a>
+    <div class="menu-wrap">
+      <button class="avatar-btn" id="avatar-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your menu"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#av-{{ prefs.profile.avatar }}"/></svg></button>
+      <div class="menu" id="user-menu" hidden>
+        <div class="menu-head"><b>{{ prefs.profile.display_name or username }}</b><span class="muted small">@{{ username }}</span></div>
+        {% for key, href, label, ico in more %}<a href="{{ href }}"><svg class="ic" aria-hidden="true"><use href="#i-{{ ico }}"/></svg>{{ label }}</a>{% endfor %}
+        <button type="button" data-logout><svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg>Log out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page" id="main">
+  {% block content %}{% endblock %}
+</main>
+
+{% block fab %}
+<div class="fab-wrap" id="fab-wrap">
+  <div class="dial" hidden>
+    <button type="button" data-act="0" style="--i:2"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Study session</button>
+    <button type="button" data-act="1" style="--i:1"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg>Expense</button>
+    <button type="button" data-act="2" style="--i:0"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg>Glass of water</button>
+  </div>
+  <button class="fab" type="button" data-dial-toggle aria-label="Quick add" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Quick add</span></button>
+</div>
+{% endblock %}
+
+<nav class="dock" aria-label="Main">
+  <span class="dock-pill" aria-hidden="true"></span>
+  {% for key, href, label, ico in nav %}
+  <a href="{{ href }}" {% if key == active %}aria-current="page"{% endif %}><svg class="ic" aria-hidden="true"><use href="#i-{{ ico }}"/></svg>{{ label }}</a>
+  {% endfor %}
+</nav>
+
+<div id="toasts" aria-live="polite"></div>
+<script>window.UNI = {{ prefs|tojson }};</script>
+<script type="module" src="{{ asset('js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

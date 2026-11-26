@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<header class="page-head reveal">
+  <div><p class="kicker">look back kindly</p><h1>Reports</h1><p>A readable summary of your week or month. Preview it, then keep a copy.</p></div>
+  <div class="head-actions no-print"><div class="seg" id="period"><button data-period="week" aria-pressed="true">Last 7 days</button><button data-period="month" aria-pressed="false">This month</button></div></div>
+</header>
+
+<div class="report-layout">
+  <aside class="stack no-print">
+    <section class="card tint-sage reveal" id="score-card" style="--i:1"><div class="skeleton" style="height:180px"></div></section>
+    <section class="card reveal" id="notes-card" style="--i:2"></section>
+    <section class="card reveal" id="download-card" style="--i:3">
+      <div class="card-title"><h2>Keep a copy</h2></div>
+      <div class="stack" style="gap:10px">
+        <a class="btn btn-main" id="dl-txt" href="#"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download as text</a>
+        <a class="btn" id="dl-csv" href="#"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download as spreadsheet</a>
+        <button class="btn btn-ghost" id="print" type="button"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
+      </div>
+    </section>
+  </aside>
+  <article class="paper reveal" id="paper" style="--i:2"><div class="skeleton" style="height:420px"></div></article>
+</div>
+{% endblock %}
+{% block fab %}{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/pages/reports.js') }}"></script>{% endblock %}

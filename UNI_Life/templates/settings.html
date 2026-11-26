@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<header class="page-head reveal">
+  <div><p class="kicker">make it yours</p><h1>Settings</h1><p>Changes save automatically.</p></div>
+  <span class="saved" id="saved" aria-live="polite"></span>
+</header>
+<nav class="set-nav no-print reveal" aria-label="Sections" id="set-nav"></nav>
+<div class="settings" id="settings"><div class="skeleton" style="height:240px"></div></div>
+{% endblock %}
+{% block fab %}{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/pages/settings.js') }}"></script>{% endblock %}

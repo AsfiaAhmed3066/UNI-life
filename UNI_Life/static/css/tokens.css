@@ -1,0 +1,126 @@
+/* tokens.css - colours, type, spacing and the four themes */
+
+:root,
+[data-theme="cream"] {
+  --bg: #f8f2e7;
+  --bg-deep: #f0e7d5;
+  --surface: #fffcf6;
+  --surface-2: #fbf5ea;
+  --ink: #3a322a;
+  --ink-2: #6c6154;
+  --ink-3: #9b9082;
+  --line: #eadfcb;
+  --line-2: #ddcfb5;
+
+  --sage: #8daa88;
+  --sage-d: #5e7f5b;
+  --sage-l: #e1ebd9;
+  --sky: #9cbfd8;
+  --sky-d: #5c89aa;
+  --sky-l: #e0edf5;
+  --rose: #d9a3a0;
+  --rose-d: #b87471;
+  --rose-l: #f6e3e0;
+  --sun: #efcf84;
+  --sun-d: #a9852f;
+  --sun-l: #faf0d2;
+  --clay: #db9172;
+  --clay-d: #b0674a;
+  --clay-l: #f8e3d8;
+
+  --accent: var(--sage-d);
+  --accent-soft: var(--sage-l);
+  --on-accent: #fffdf8;
+
+  /* category colours (used by charts and chips) */
+  --c-sage: #8daa88;
+  --c-sky: #9cbfd8;
+  --c-rose: #d9a3a0;
+  --c-sun: #efcf84;
+  --c-clay: #db9172;
+  --c-sea: #7fb5ae;
+  --c-sand: #cdbfa6;
+  --c-moss: #b0ae6e;
+
+  --shadow-1: 0 1px 0 rgba(96, 74, 40, 0.04), 0 2px 10px rgba(96, 74, 40, 0.06);
+  --shadow-2: 0 2px 4px rgba(96, 74, 40, 0.05), 0 14px 32px rgba(96, 74, 40, 0.12);
+  --shadow-press: 0 2px 0 rgba(60, 80, 58, 0.35);
+  --scrim: rgba(58, 50, 42, 0.38);
+
+  --font-ui: "Figtree", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+
+  --r-s: 12px;
+  --r-m: 18px;
+  --r-l: 26px;
+  --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --dock-h: 78px;
+  --top-h: 64px;
+  color-scheme: light;
+}
+
+[data-theme="sage"] {
+  --bg: #eef2e6;
+  --bg-deep: #e2e9d6;
+  --surface: #fbfcf6;
+  --surface-2: #f4f7ec;
+  --line: #dde5cd;
+  --line-2: #c9d4b3;
+  --accent: #4f7350;
+  --accent-soft: #dfead6;
+  --shadow-1: 0 1px 0 rgba(60, 80, 40, 0.04), 0 2px 10px rgba(60, 80, 40, 0.07);
+  --shadow-2: 0 2px 4px rgba(60, 80, 40, 0.05), 0 14px 32px rgba(60, 80, 40, 0.13);
+}
+
+[data-theme="blush"] {
+  --bg: #faf0ec;
+  --bg-deep: #f3e2dc;
+  --surface: #fffaf7;
+  --surface-2: #fbf1ec;
+  --line: #efdcd5;
+  --line-2: #e3c8bf;
+  --accent: #a9605d;
+  --accent-soft: #f6e0dc;
+  --on-accent: #fffaf7;
+  --shadow-press: 0 2px 0 rgba(120, 60, 58, 0.35);
+}
+
+[data-theme="dusk"] {
+  --bg: #1f1c18;
+  --bg-deep: #17140f;
+  --surface: #2a2621;
+  --surface-2: #322d27;
+  --ink: #f2eadb;
+  --ink-2: #c7bba8;
+  --ink-3: #8f8574;
+  --line: #3b352d;
+  --line-2: #4a4237;
+
+  --sage: #86a581;
+  --sage-d: #a9c9a2;
+  --sage-l: #2f3a2c;
+  --sky: #7ea6c2;
+  --sky-d: #9fc3dc;
+  --sky-l: #28363f;
+  --rose: #c58c89;
+  --rose-d: #e3aaa6;
+  --rose-l: #3d2d2b;
+  --sun: #d9b86a;
+  --sun-d: #efd085;
+  --sun-l: #3b3322;
+  --clay: #cf8466;
+  --clay-d: #f0a98c;
+  --clay-l: #3d2e26;
+
+  --accent: #8fb489;
+  --accent-soft: #2f3a2c;
+  --on-accent: #1d2a1b;
+  --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.2), 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.25), 0 14px 32px rgba(0, 0, 0, 0.4);
+  --shadow-press: 0 2px 0 rgba(0, 0, 0, 0.4);
+  --scrim: rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}

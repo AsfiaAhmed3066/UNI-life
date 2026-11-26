@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="cream">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ "Welcome back" if mode == "login" else "Join" }} · UNI Life</title>
+  <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&display=swap" rel="stylesheet">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("uni-theme") || "cream"; } catch (e) {}</script>
+  <link rel="stylesheet" href="{{ asset('css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/base.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/components.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/pages.css') }}">
+</head>
+<body class="auth-body">
+{% include "partials/sprite.html" %}
+<main class="auth">
+  <section class="auth-card">
+    <a class="brand" href="/"><svg class="art" viewBox="0 0 32 32" aria-hidden="true"><use href="#art-leaf"/></svg><span>uni<em>life</em></span></a>
+    <p class="kicker" style="margin-top:28px">{{ "good to see you" if mode == "login" else "let's get started" }}</p>
+    <h1>{{ "Welcome back" if mode == "login" else "Make yourself at home" }}</h1>
+    <p class="muted" style="margin:8px 0 22px">{{ "Pick up right where you left off." if mode == "login" else "A calm place for study, spending and rest." }}</p>
+
+    <form id="auth-form" data-mode="{{ mode }}" novalidate>
+      <div class="field"><label for="username">Username</label><input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="15" required autofocus></div>
+      <div class="field" style="margin-top:14px"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="{{ 'current-password' if mode == 'login' else 'new-password' }}" required></div>
+      {% if mode == "signup" %}
+      <div class="field" style="margin-top:14px"><label for="confirm">Confirm password</label><input id="confirm" name="confirm" type="password" autocomplete="new-password" required></div>
+      {% endif %}
+      <p class="form-error" id="auth-error" role="alert"></p>
+      <button class="btn btn-main btn-lg" type="submit" style="width:100%;margin-top:14px">{{ "Log in" if mode == "login" else "Create my space" }}</button>
+    </form>
+    <p class="muted small" style="margin-top:18px;text-align:center">
+      {% if mode == "login" %}New here? <a class="link" href="/signup">Create an account</a>{% else %}Already have an account? <a class="link" href="/login">Log in</a>{% endif %}
+    </p>
+  </section>
+
+  <aside class="auth-scene" aria-hidden="true">
+    <div class="scene-desk"><svg class="art" viewBox="0 0 240 170"><use href="#art-desk"/></svg></div>
+    <div class="scene-mochi"><svg class="art" viewBox="0 0 120 120"><use href="#art-mochi"/></svg></div>
+    <p class="hand scene-note">one page at a time</p>
+  </aside>
+</main>
+<script type="module" src="{{ asset('js/pages/auth.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Today{% endblock %}
+{% block content %}
+<section class="hero card reveal" id="hero" style="--i:0"><div class="skeleton" style="height:150px"></div></section>
+
+<div class="grid cols-3 today-grid">
+  <section class="card tint-clay reveal" id="pomo-card" style="--i:1"></section>
+  <section class="card reveal" id="habits-card" style="--i:2"></section>
+  <section class="card tint-sun reveal" id="expense-card" style="--i:3"></section>
+  <section class="card reveal" id="study-card" style="--i:4"></section>
+  <section class="card reveal" id="upcoming-card" style="--i:5"></section>
+  <section class="card reveal" id="calendar-card" style="--i:6"></section>
+</div>
+
+<section class="card tint-sage quote-card reveal" id="quote-card" style="--i:7"></section>
+{% endblock %}
+
+{% block fab %}{{ super() }}{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/pages/today.js') }}"></script>{% endblock %}

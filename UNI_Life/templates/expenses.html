@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Wallet{% endblock %}
+{% block content %}
+<header class="page-head reveal">
+  <div><p class="kicker">little piggy bank</p><h1>Wallet</h1></div>
+  <div class="head-actions">
+    <div class="month-switch" id="month-switch"></div>
+    <button class="btn btn-soft" id="cats-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Categories</button>
+  </div>
+</header>
+
+<div class="wallet-top">
+  <section class="card tint-rose piggy-card reveal" id="summary" style="--i:1"><div class="skeleton" style="height:190px"></div></section>
+  <section class="card reveal" id="quick-card" style="--i:2"></section>
+</div>
+
+<div class="grid cols-2" style="margin-top:18px">
+  <section class="card reveal" id="breakdown-card" style="--i:3"></section>
+  <section class="card reveal" id="daily-card" style="--i:4"></section>
+</div>
+
+<section class="card reveal" id="tx-card" style="margin-top:18px;--i:5"></section>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form class="sheet" id="form" novalidate>
+    <h2 id="dlg-title">Add an expense</h2><p class="sub" id="dlg-sub">Every little thing counts.</p>
+    <div class="form-grid">
+      <div class="field"><label for="f-amount">Amount</label><div class="input-affix"><span class="cur"></span><input id="f-amount" name="amount" type="number" step="any" min="0" inputmode="decimal" required></div></div>
+      <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date" min="2000-01-01"></div>
+      <div class="field wide"><span class="label">Category</span><div class="tags" id="f-cats"></div></div>
+      <div class="field wide"><label for="f-note">Note (optional)</label><input id="f-note" name="note" maxlength="120" autocomplete="off"></div>
+    </div>
+    <p class="form-error" id="form-error" role="alert"></p>
+    <div class="actions"><button class="btn btn-main" type="submit">Save expense</button><button class="btn btn-soft" type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="budget-dlg" aria-labelledby="b-title">
+  <form class="sheet" id="budget-form" novalidate>
+    <h2 id="b-title">Monthly budget</h2><p class="sub">How much would you like to spend each month?</p>
+    <div class="field"><label for="b-amount">Budget</label><div class="input-affix"><span class="cur"></span><input id="b-amount" name="amount" type="number" step="any" min="0" inputmode="decimal" required></div></div>
+    <p class="form-error" id="budget-error" role="alert"></p>
+    <div class="actions"><button class="btn btn-main" type="submit">Save budget</button><button class="btn btn-soft" type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="cats-dlg" aria-labelledby="c-title">
+  <form class="sheet" id="cats-form" novalidate>
+    <h2 id="c-title">Your categories</h2><p class="sub">Rename, recolour, add or remove. Old expenses keep their category.</p>
+    <div id="cat-rows" class="cat-rows"></div>
+    <button class="btn btn-soft btn-sm" type="button" id="cat-add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add category</button>
+    <p class="form-error" id="cats-error" role="alert"></p>
+    <div class="actions"><button class="btn btn-main" type="submit">Save categories</button><button class="btn btn-soft" type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+{% endblock %}
+
+{% block fab %}
+<div class="fab-wrap" id="fab-wrap"><button class="fab" type="button" data-primary aria-label="Add an expense"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Add expense</span></button></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/pages/expenses.js') }}"></script>{% endblock %}

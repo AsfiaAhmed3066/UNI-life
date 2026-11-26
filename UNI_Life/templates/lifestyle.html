@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Check-in{% endblock %}
+{% block content %}
+<header class="page-head reveal">
+  <div><p class="kicker">daily check-in</p><h1 id="checkin-title">How was today?</h1><p>Ten seconds, a few taps. Everything saves as you go.</p></div>
+  <div class="head-actions"><span class="saved" id="saved" aria-live="polite"></span><div class="month-switch" id="day-switch"></div></div>
+</header>
+
+<div class="checkin-grid" id="checkin"><div class="skeleton" style="height:240px"></div></div>
+
+<div class="grid cols-2" style="margin-top:18px">
+  <section class="card reveal" id="week-card" style="--i:6"></section>
+  <section class="card tint-sage reveal" id="insights-card" style="--i:7"></section>
+</div>
+<section class="card reveal" id="history-card" style="margin-top:18px;--i:8"></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/pages/lifestyle.js') }}"></script>{% endblock %}

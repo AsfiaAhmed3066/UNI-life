@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Goals{% endblock %}
+{% block content %}
+<header class="page-head reveal">
+  <div><p class="kicker">small wins add up</p><h1>Goals</h1><p>Daily targets refill every morning. Bigger goals stay until you finish them.</p></div>
+  <div class="head-actions"><button class="btn btn-soft" id="targets-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Adjust targets</button></div>
+</header>
+
+<section class="goals-hero card tint-sage reveal" id="today-goals" style="--i:1"><div class="skeleton" style="height:200px"></div></section>
+
+<div class="page-section reveal" style="--i:2"><div class="row between"><h2>Bigger goals</h2><button class="btn btn-main btn-sm" data-primary type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>New goal</button></div></div>
+<div class="grid cols-3 milestones" id="milestones"></div>
+<div id="done-wrap"></div>
+
+<div class="page-section reveal" style="--i:4"><h2>Sticker shelf</h2></div>
+<section class="card reveal" id="stickers" style="--i:5"></section>
+
+<dialog id="ms-dlg" aria-labelledby="ms-title">
+  <form class="sheet" id="ms-form" novalidate>
+    <h2 id="ms-title">New goal</h2><p class="sub">Something to work toward, big or small.</p>
+    <div class="form-grid">
+      <div class="field wide"><label for="m-title">What's the goal?</label><input id="m-title" name="title" maxlength="70" placeholder="e.g. Finish thesis chapter 2" required autocomplete="off"></div>
+      <div class="field"><label for="m-target">How many?</label><input id="m-target" name="target" type="number" min="1" step="any" value="1" required></div>
+      <div class="field"><label for="m-unit">Unit (optional)</label><input id="m-unit" name="unit" maxlength="20" placeholder="pages, chapters, hours"></div>
+      <div class="field wide"><label for="m-due">Due date (optional)</label><input id="m-due" name="due" type="date"></div>
+    </div>
+    <p class="form-error" id="ms-error" role="alert"></p>
+    <div class="actions"><button class="btn btn-main" type="submit">Save goal</button><button class="btn btn-soft" type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="t-dlg" aria-labelledby="t-title">
+  <form class="sheet" id="t-form" novalidate>
+    <h2 id="t-title">Daily targets</h2><p class="sub">Pick numbers that feel kind and doable.</p>
+    <div class="form-grid" id="t-fields"></div>
+    <p class="form-error" id="t-error" role="alert"></p>
+    <div class="actions"><button class="btn btn-main" type="submit">Save targets</button><button class="btn btn-soft" type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+{% endblock %}
+{% block fab %}{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/pages/goals.js') }}"></script>{% endblock %}
